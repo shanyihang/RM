@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM资料集合站 | 机械·电控·视觉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #f8fafc;
+            --secondary: #e2e8f0;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-warm: #f472b6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-blue: #0ea5e9;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --gradient-2: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            --gradient-3: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-4: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 0 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-links a.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 2rem 80px;
+            text-align: center;
+            background: linear-gradient(180deg, #f8fafc 0%, #ede9fe 50%, #fce7f3 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(244, 114, 182, 0.15) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* 浮动装饰 */
+        .floating-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), transparent);
+            top: 10%;
+            left: -5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.2), transparent);
+            top: 60%;
+            right: 5%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), transparent);
+            bottom: 20%;
+            left: 20%;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        /* 内容区域 */
+        .section {
+            padding: 80px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: gap 0.3s ease;
+        }
+
+        .card-link:hover {
+            gap: 0.8rem;
+        }
+
+        .card-link::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+
+        .card-link:hover::after {
+            transform: translateX(4px);
+        }
+
+        .resource-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gradient-2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(244, 114, 182, 0.4);
+        }
+
+        /* 机械组配色 */
+        .card.mechanical .card-image-wrap {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* 电控组配色 */
+        .card.electronic .card-image-wrap {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* 视觉组配色 */
+        .card.vision .card-image-wrap {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        /* 卡片图片区域 */
+        .card-image-wrap {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-image-wrap .card-emoji {
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .card-image-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+        }
+
+        /* 专题分组 */
+        .group-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .group-tab {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+        }
+
+        .group-tab:hover, .group-tab.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* 规则区域 */
+        .rules-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: 28px;
+            padding: 3rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rules-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .rules-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .rules-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .rules-title h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .rules-title p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rule-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .rule-item h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+        }
+
+        .rule-item p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* 视频区域 */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .video-thumbnail .video-emoji {
+            font-size: 4rem;
+        }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+        }
+
+        .video-card:hover .play-btn {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .video-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* 论坛区域 */
+        .forum-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 50%, #e0e7ff 100%);
+            border-radius: 28px;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .forum-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .post-item {
+            background: white;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .post-item:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .post-avatar {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+        }
+
+        .post-meta {
+            flex: 1;
+        }
+
+        .post-author {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .post-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .post-content {
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .post-action {
+            background: rgba(99, 102, 241, 0.1);
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .post-action:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .forum-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .forum-card {
+            background: white;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .forum-card h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text);
+        }
+
+        .new-post-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .new-post-form input,
+        .new-post-form textarea {
+            background: var(--primary);
+            border: 2px solid var(--card-border);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .new-post-form input:focus,
+        .new-post-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .new-post-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        /* 链接区域 */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .link-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .link-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .link-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .link-content p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            text-decoration: none;
+            line-height: 1.8;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-light);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* 开发者标识 */
+        .developer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* 动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 响应式 */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 1px solid var(--card-border);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .forum-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rules-section {
+                padding: 2rem;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 85vh;
+            overflow: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-body iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+            border-radius: 12px;
+        }
+
+        /* 图片占位符背景 */
+        .img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .img-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- 浮动装饰 -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">RM</div>
+                <span>资料集合站</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#mechanical">机械组</a></li>
+                <li><a href="#electronic">电控组</a></li>
+                <li><a href="#vision">视觉组</a></li>
+                <li><a href="#rules">规则手册</a></li>
+                <li><a href="#videos">视频中心</a></li>
+                <li><a href="#forum">交流论坛</a></li>
+                <li><a href="#links">官方链接</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="菜单">
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🚀</span>
+                <span>2025赛季进行中</span>
+            </div>
+            <h1>RM资料集合站</h1>
+            <p>为机甲大师参赛团队打造的一站式学习平台，涵盖机械设计、电控开发、视觉算法等全方位技术资料</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">500+</div>
+                    <div class="stat-label">技术文档</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">100+</div>
+                    <div class="stat-label">视频教程</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">50+</div>
+                    <div class="stat-label">队伍分享</div>
+                </div>
+            </div>
+            <div class="developer-badge">
+                <span>👨‍💻</span>
+                <span>开发人员：航</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 机械组 -->
+    <section class="section" id="mechanical">
+        <div class="section-header fade-in">
+            <span class="section-tag">🔧 Mechanical</span>
+            <h2>机械组</h2>
+            <p>从底盘设计到云台结构，从材料选型到加工工艺，打造稳定可靠的机械结构</p>
+        </div>
+        <div class="card-grid">
+            <div class="card mechanical fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=200&fit=crop" alt="步兵机器人设计" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🤖</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>步兵机器人设计</h3>
+                    <p>详解RM2025步兵机器人的结构设计要点，包括底盘布局、悬挂系统、动力传递等核心内容。</p>
+                    <div class="card-tags">
+                        <a href="https://www.bilibili.com/video/BV1Q24y1t7ZB/" target="_blank" class="tag">平衡车模型</a>
+                        <a href="https://bbs.robomaster.com/article/9286" target="_blank" class="tag">底盘悬挂</a>
+                    </div>
+                    <a href="https://bbs.robomaster.com/article/9286" target="_blank" class="card-link">北理工开源</a>
+                    <span class="resource-badge">🔥 热门</span>
+                </div>
+            </div>
+            <div class="card mechanical fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=200&fit=crop" alt="云台与发射机构" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🎯</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>云台与发射机构</h3>
+                    <p>云台结构设计、电机选型、发射机构原理及弹道优化，帮助你设计高精度的射击系统。</p>
+                    <div class="card-tags">
+                        <a href="https://www.tup.tsinghua.edu.cn/booksCenter/book_08895601.html" target="_blank" class="tag">云台结构</a>
+                        <a href="https://rickylove67.github.io/2023/01/03/Robomaster21%E8%B5%9B%E5%AD%A3%E5%8F%8A22%E8%B5%9B%E5%AD%A3%E6%AD%A5%E5%85%B5%E8%AE%BE%E8%AE%A8%E7%9B%B8%E5%85%B3/" target="_blank" class="tag">发射机构</a>
+                    </div>
+                    <a href="https://www.tup.tsinghua.edu.cn/booksCenter/book_08895601.html" target="_blank" class="card-link">清华教材</a>
+                </div>
+            </div>
+            <div class="card mechanical fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <img src="https://images.unsplash.com/photo-1563299796-17596ed6b017?w=400&h=200&fit=crop" alt="英雄机器人设计" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🏗️</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>英雄机器人设计</h3>
+                    <p>大型机器人的结构设计要点，承重分析、材料选择、装配工艺等实战经验分享。</p>
+                    <div class="card-tags">
+                        <a href="https://rickylove67.github.io/2023/01/03/Robomaster21%E8%B5%9B%E5%AD%A3%E5%8F%8A22%E8%B5%9B%E5%AD%A3%E6%AD%A5%E5%85%B5%E8%AE%BE%E8%AE%A8%E7%9B%B8%E5%85%B3/" target="_blank" class="tag">设计案例</a>
+                        <a href="https://wenku.csdn.net/doc/2vdq1q9nwb" target="_blank" class="tag">图纸资料</a>
+                    </div>
+                    <a href="https://rickylove67.github.io/2023/01/03/Robomaster21%E8%B5%9B%E5%AD%A3%E5%8F%8A22%E8%B5%9B%E5%AD%A3%E6%AD%A5%E5%85%B5%E8%AE%BE%E8%AE%A8%E7%9B%B8%E5%85%B3/" target="_blank" class="card-link">21/22设计</a>
+                </div>
+            </div>
+            <div class="card mechanical fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=400&h=200&fit=crop" alt="装甲防护设计" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🛡️</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>装甲防护设计</h3>
+                    <p>如何有效保护机器人核心部件，同时控制重量，提升战场生存能力。</p>
+                    <div class="card-tags">
+                        <a href="https://bbs.robomaster.com/article/9286" target="_blank" class="tag">防护设计</a>
+                        <a href="https://www.tup.tsinghua.edu.cn/booksCenter/book_08895601.html" target="_blank" class="tag">轻量化</a>
+                    </div>
+                    <a href="https://bbs.robomaster.com/forum-topic-id-5" target="_blank" class="card-link">论坛讨论</a>
+                </div>
+            </div>
+            <div class="card mechanical fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=400&h=200&fit=crop" alt="加工工艺指南" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🔧</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>加工工艺指南</h3>
+                    <p>从CNC加工到3D打印，从钣金折弯到表面处理，全面掌握机械加工技术。</p>
+                    <div class="card-tags">
+                        <a href="https://www.bilibili.com/video/BV1iw411Z7HZ/" target="_blank" class="tag">CNC教程</a>
+                        <a href="https://www.bilibili.com/video/BV1Q24y1t7ZB/" target="_blank" class="tag">3D打印</a>
+                    </div>
+                    <a href="https://weibo.com/1801620141/Ko2OmlwQ9" target="_blank" class="card-link">SW渲染活动</a>
+                </div>
+            </div>
+            <div class="card mechanical fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=200&fit=crop" alt="SolidWorks教程" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>📐</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>SolidWorks教程</h3>
+                    <p>从入门到精通的SolidWorks建模教程，包含大量RM实际案例和建模技巧。</p>
+                    <div class="card-tags">
+                        <a href="https://www.bilibili.com/video/BV1iw411Z7HZ/" target="_blank" class="tag">B站教程</a>
+                        <a href="https://v.qq.com/x/page/v3208b7ro8o.html" target="_blank" class="tag">视频教学</a>
+                    </div>
+                    <a href="https://www.bilibili.com/video/BV1iw411Z7HZ/" target="_blank" class="card-link">B站入门</a>
+                </div>
+            </div>
+        </div>
+        <!-- 机械组外部资源 -->
+        <div style="margin-top: 3rem; padding: 2rem; background: white; border-radius: 20px; box-shadow: var(--shadow);">
+            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem;">
+                📚 机械组推荐学习资源
+            </h3>
+            <div class="links-grid">
+                <a href="https://bbs.robomaster.com/article/9286" target="_blank" class="link-card">
+                    <div class="link-icon">🏛️</div>
+                    <div class="link-content">
+                        <h4>北京理工大学开源项目</h4>
+                        <p>步兵机器人机械结构完整开源</p>
+                    </div>
+                </a>
+                <a href="https://www.tup.tsinghua.edu.cn/booksCenter/book_08895601.html" target="_blank" class="link-card">
+                    <div class="link-icon">📖</div>
+                    <div class="link-content">
+                        <h4>清华大学出版社</h4>
+                        <p>《RoboMaster竞赛步兵机器人设计》</p>
+                    </div>
+                </a>
+                <a href="https://www.bilibili.com/video/BV1Q24y1t7ZB/" target="_blank" class="link-card">
+                    <div class="link-icon">🎬</div>
+                    <div class="link-content">
+                        <h4>B站·平衡车模型教程</h4>
+                        <p>RoboMaster竞赛自制平衡车模型</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 电控组 -->
+    <section class="section" id="electronic">
+        <div class="section-header fade-in">
+            <span class="section-tag">⚡ Electronic</span>
+            <h2>电控组</h2>
+            <p>嵌入式开发、运动控制、传感器融合，让机器人拥有聪明的大脑</p>
+        </div>
+        <div class="card-grid">
+            <div class="card electronic fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=200&fit=crop" alt="STM32开发指南" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🔌</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>STM32开发指南</h3>
+                    <p>从环境搭建到外设驱动，系统讲解STM32嵌入式开发，助力电控入门。</p>
+                    <div class="card-tags">
+                        <a href="https://gitee.com/ZhangH365/stm32-robo-master" target="_blank" class="tag">Gitee教程</a>
+                        <a href="https://github.com/AlchemicRonin/-STM32-RoboMaster-" target="_blank" class="tag">GitHub开源</a>
+                    </div>
+                    <a href="https://bbs.robomaster.com/article/9272" target="_blank" class="card-link">电控框架开源</a>
+                    <span class="resource-badge">⭐ 必读</span>
+                </div>
+            </div>
+            <div class="card electronic fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);">
+                    <img src="https://images.unsplash.com/photo-1553406830-ef2513450d76?w=400&h=200&fit=crop" alt="电机控制原理" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>⚡</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>电机控制原理</h3>
+                    <p>PID控制、电机选型、驱动电路设计，深入理解电机控制的精髓。</p>
+                    <div class="card-tags">
+                        <a href="https://blog.csdn.net/weixin_54448108/article/details/128596671" target="_blank" class="tag">PID控制</a>
+                        <a href="https://zhuanlan.zhihu.com/p/569160065" target="_blank" class="tag">调车经验</a>
+                    </div>
+                    <a href="https://blog.csdn.net/weixin_54448108/article/details/128596671" target="_blank" class="card-link">PID实战教程</a>
+                </div>
+            </div>
+            <div class="card electronic fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                    <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=200&fit=crop" alt="CAN通信协议" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>📡</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>CAN通信协议</h3>
+                    <p>CAN总线配置、DMA传输、电机协议解析，实现主控与各个模块的高效通信。</p>
+                    <div class="card-tags">
+                        <a href="https://blog.csdn.net/weixin_54448108/article/details/125881138" target="_blank" class="tag">CAN配置</a>
+                        <a href="https://bbs.robomaster.com/article/9384" target="_blank" class="tag">框架文档</a>
+                    </div>
+                    <a href="https://blog.csdn.net/weixin_54448108/article/details/125881138" target="_blank" class="card-link">CAN通信详解</a>
+                </div>
+            </div>
+            <div class="card electronic fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">
+                    <img src="https://images.unsplash.com/photo-1579442414881-69f0de58da89?w=400&h=200&fit=crop" alt="遥控器与操作手界面" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🎮</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>遥控器与操作手界面</h3>
+                    <p>DBUS解析、键位映射、辅助功能设计，打造人性化操作体验。</p>
+                    <div class="card-tags">
+                        <a href="https://blog.csdn.net/gitblog_00768/article/details/153760408" target="_blank" class="tag">开发板教程</a>
+                        <a href="https://zhuanlan.zhihu.com/p/2024955038473176826" target="_blank" class="tag">循迹小车</a>
+                    </div>
+                    <a href="https://zhuanlan.zhihu.com/p/2024955038473176826" target="_blank" class="card-link">实战案例</a>
+                </div>
+            </div>
+            <div class="card electronic fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=200&fit=crop" alt="电源管理与配电" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🔋</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>电源管理与配电</h3>
+                    <p>电池管理、功率分配、电路保护设计，确保机器人稳定供电。</p>
+                    <div class="card-tags">
+                        <a href="https://github.com/HoneyGrant/STM32_RoboMaster" target="_blank" class="tag">硬件设计</a>
+                        <a href="https://blog.gitcode.com/9745232c5078c091af65d9e769c6aad4.html" target="_blank" class="tag">最佳实践</a>
+                    </div>
+                    <a href="https://github.com/HoneyGrant/STM32_RoboMaster" target="_blank" class="card-link">STM32开源</a>
+                </div>
+            </div>
+            <div class="card electronic fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #fdcbf1 0%, #e6dee9 100%);">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=200&fit=crop" alt="调试与故障排查" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🧪</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>调试与故障排查</h3>
+                    <p>常见问题分析、日志分析工具、调试技巧分享，快速定位和解决问题。</p>
+                    <div class="card-tags">
+                        <a href="https://bbs.robomaster.com/article/9384" target="_blank" class="tag">环境配置</a>
+                        <a href="https://www.cnblogs.com/yichen2022/p/18647521" target="_blank" class="tag">开发环境</a>
+                    </div>
+                    <a href="https://www.cnblogs.com/yichen2022/p/18647521" target="_blank" class="card-link">环境搭建</a>
+                </div>
+            </div>
+        </div>
+        <!-- 电控组外部资源 -->
+        <div style="margin-top: 3rem; padding: 2rem; background: white; border-radius: 20px; box-shadow: var(--shadow);">
+            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem;">
+                📚 电控组推荐学习资源
+            </h3>
+            <div class="links-grid">
+                <a href="https://github.com/yssickjgd/robowalker_train" target="_blank" class="link-card">
+                    <div class="link-icon">🦾</div>
+                    <div class="link-content">
+                        <h4>中科大电控开源</h4>
+                        <p>GitHub完整培训资料与代码</p>
+                    </div>
+                </a>
+                <a href="https://bbs.robomaster.com/article/9272" target="_blank" class="link-card">
+                    <div class="link-icon">🔧</div>
+                    <div class="link-content">
+                        <h4>电控完整框架开源</h4>
+                        <p>超详细教程和注释</p>
+                    </div>
+                </a>
+                <a href="https://gitee.com/ZhangH365/stm32-robo-master" target="_blank" class="link-card">
+                    <div class="link-icon">📦</div>
+                    <div class="link-content">
+                        <h4>Gitee·STM32系列教程</h4>
+                        <p>从STM32开始的RoboMaster生活</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视觉组 -->
+    <section class="section" id="vision">
+        <div class="section-header fade-in">
+            <span class="section-tag">👁️ Vision</span>
+            <h2>视觉组</h2>
+            <p>目标识别、路径规划、智能决策，赋予机器人"眼睛"和"大脑"</p>
+        </div>
+        <div class="card-grid">
+            <div class="card vision fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=200&fit=crop" alt="OpenCV图像处理" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>👁️</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>OpenCV图像处理</h3>
+                    <p>从基础到进阶的OpenCV教程，覆盖图像预处理、特征提取、目标检测等核心技术。</p>
+                    <div class="card-tags">
+                        <a href="https://blog.csdn.net/weixin_42544663/article/details/160237776" target="_blank" class="tag">C++教程</a>
+                        <a href="https://blog.csdn.net/qq_42500340/article/details/123011232" target="_blank" class="tag">Python实现</a>
+                    </div>
+                    <a href="https://github.com/LinchCHN/RoboMaster_OpenCV" target="_blank" class="card-link">开源代码</a>
+                    <span class="resource-badge">🔥 热门</span>
+                </div>
+            </div>
+            <div class="card vision fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=200&fit=crop" alt="深度学习目标检测" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🤖</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>深度学习目标检测</h3>
+                    <p>YOLO系列模型训练与部署，自定义数据集制作，实战目标检测算法应用。</p>
+                    <div class="card-tags">
+                        <a href="https://zhuanlan.zhihu.com/p/574431773" target="_blank" class="tag">YOLOv5教程</a>
+                        <a href="https://aistudio.baidu.com/aistudio/projectdetail/694487" target="_blank" class="tag">PP-YOLO</a>
+                    </div>
+                    <a href="https://sjtu-robomaster-team.github.io/yolo-application-eztutorial/" target="_blank" class="card-link">交大YOLO教程</a>
+                </div>
+            </div>
+            <div class="card vision fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop" alt="相机标定与畸变校正" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>📐</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>相机标定与畸变校正</h3>
+                    <p>内参标定、外参标定、畸变模型校正，确保视觉定位的准确性。</p>
+                    <div class="card-tags">
+                        <a href="https://gitee.com/fytdworry/vision_tutorials/blob/master/%E4%BA%86%E8%A7%A3RoboMaster%E8%A7%86%E8%A7%89%E7%BB%84.md" target="_blank" class="tag">标定教程</a>
+                        <a href="https://zhuanlan.zhihu.com/c_1221056154656542720" target="_blank" class="tag">视觉笔记</a>
+                    </div>
+                    <a href="https://gitee.com/fytdworry/vision_tutorials/blob/master/%E4%BA%86%E8%A7%A3RoboMaster%E8%A7%86%E8%A7%89%E7%BB%84.md" target="_blank" class="card-link">Gitee教程</a>
+                </div>
+            </div>
+            <div class="card vision fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+                    <img src="https://images.unsplash.com/photo-1563207153-f403bf289096?w=400&h=200&fit=crop" alt="装甲板识别算法" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🎯</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>装甲板识别算法</h3>
+                    <p>实战装甲板识别算法设计，从预处理到分类器，构建高准确率的识别系统。</p>
+                    <div class="card-tags">
+                        <a href="https://blog.csdn.net/u010750137/article/details/96428059" target="_blank" class="tag">识别算法</a>
+                        <a href="https://zhuanlan.zhihu.com/p/1975168191727674154" target="_blank" class="tag">RM Detector</a>
+                    </div>
+                    <a href="https://bbs.robomaster.com/article/8597" target="_blank" class="card-link">视觉组入门</a>
+                </div>
+            </div>
+            <div class="card vision fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=400&h=200&fit=crop" alt="能量机关识别与打击" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>🗺️</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>能量机关识别与打击</h3>
+                    <p>能量机关识别算法、击打策略设计、时序控制优化，提升自动瞄准能力。</p>
+                    <div class="card-tags">
+                        <a href="https://bbs.robomaster.com/" target="_blank" class="tag">能量机关</a>
+                        <a href="https://zhuanlan.zhihu.com/c_1221056154656542720" target="_blank" class="tag">自动瞄准</a>
+                    </div>
+                    <a href="https://bbs.robomaster.com/" target="_blank" class="card-link">论坛讨论</a>
+                </div>
+            </div>
+            <div class="card vision fade-in">
+                <div class="card-image-wrap" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <img src="https://images.unsplash.com/photo-1601742399032-e1d5091b6dc8?w=400&h=200&fit=crop" alt="NVIDIA Jetson部署" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'card-emoji\'>💻</span>';">
+                </div>
+                <div class="card-content">
+                    <h3>NVIDIA Jetson部署</h3>
+                    <p>Jetson开发环境配置、模型优化、实时推理部署，实战视觉算法落地。</p>
+                    <div class="card-tags">
+                        <a href="https://zhuanlan.zhihu.com/p/574431773" target="_blank" class="tag">模型部署</a>
+                        <a href="https://blog.csdn.net/weixin_29094301/article/details/159494403" target="_blank" class="tag">参数调优</a>
+                    </div>
+                    <a href="https://blog.csdn.net/weixin_29094301/article/details/159494403" target="_blank" class="card-link">实战教程</a>
+                </div>
+            </div>
+        </div>
+        <!-- 视觉组外部资源 -->
+        <div style="margin-top: 3rem; padding: 2rem; background: white; border-radius: 20px; box-shadow: var(--shadow);">
+            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem;">
+                📚 视觉组推荐学习资源
+            </h3>
+            <div class="links-grid">
+                <a href="https://sjtu-robomaster-team.github.io/yolo-application-eztutorial/" target="_blank" class="link-card">
+                    <div class="link-icon">🎯</div>
+                    <div class="link-content">
+                        <h4>上交大YOLO教程</h4>
+                        <p>装甲板识别完整指南</p>
+                    </div>
+                </a>
+                <a href="https://bbs.robomaster.com/article/8597" target="_blank" class="link-card">
+                    <div class="link-icon">📚</div>
+                    <div class="link-content">
+                        <h4>RoboMaster视觉组入门</h4>
+                        <p>从零开始的视觉学习路径</p>
+                    </div>
+                </a>
+                <a href="https://zhuanlan.zhihu.com/c_1221056154656542720" target="_blank" class="link-card">
+                    <div class="link-icon">🤖</div>
+                    <div class="link-content">
+                        <h4>知乎·视觉笔记</h4>
+                        <p>大量实战经验分享</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RM规则手册 -->
+    <section class="section" id="rules">
+        <div class="section-header fade-in">
+            <span class="section-tag">📋 Rules</span>
+            <h2>RM规则手册</h2>
+            <p>2025赛季最新规则解析，助你全面了解比赛要求</p>
+        </div>
+        <div class="rules-section fade-in">
+            <div class="rules-header">
+                <div class="rules-icon">📖</div>
+                <div class="rules-title">
+                    <h3>RoboMaster 2025 赛季规则</h3>
+                    <p>官方规则手册 · 8大核心要点速览</p>
+                </div>
+            </div>
+            <div class="rules-grid">
+                <div class="rule-item">
+                    <h4>⚔️ 比赛形式</h4>
+                    <p>5v5团队对抗，步兵、英雄、工程、无人机等多兵种协同作战</p>
+                </div>
+                <div class="rule-item">
+                    <h4>🎯 任务目标</h4>
+                    <p>占领基地、击打装甲板、获取Buff增益，优先击败对方基地获胜</p>
+                </div>
+                <div class="rule-item">
+                    <h4>⚡ 能量机关</h4>
+                    <p>激活大风车获得攻击加成和防御加成，需精准视觉识别与打击</p>
+                </div>
+                <div class="rule-item">
+                    <h4>🛡️ 装甲防护</h4>
+                    <p>装甲板血量消耗规则，优先攻击策略与自我保护平衡</p>
+                </div>
+                <div class="rule-item">
+                    <h4>🚁 无人机规则</h4>
+                    <p>空中机器人支援，弹药补给与飞行时间限制</p>
+                </div>
+                <div class="rule-item">
+                    <h4>🔧 犯规判罚</h4>
+                    <p>违规行为处罚机制，公平竞争与安全第一</p>
+                </div>
+                <div class="rule-item">
+                    <h4>💰 补给规则</h4>
+                    <p>弹丸数量限制与补给站使用策略</p>
+                </div>
+                <div class="rule-item">
+                    <h4>🏆 胜负判定</h4>
+                    <p>基地血量、回合制BO3/BO5赛制详解</p>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="https://www.robomaster.com/zh-cn/resource" target="_blank" class="btn" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                    📥 下载官方规则手册
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频中心 -->
+    <section class="section" id="videos">
+        <div class="section-header fade-in">
+            <span class="section-tag">🎬 Videos</span>
+            <h2>视频中心</h2>
+            <p>官方赛事精彩集锦与技术教程，视觉化学习更高效</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card fade-in" onclick="openVideo('https://www.bilibili.com/video/BV1GJ411x7h7/')">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <span class="video-emoji">🏆</span>
+                    <button class="play-btn">▶</button>
+                </div>
+                <div class="video-info">
+                    <h3>2024总决赛精彩集锦</h3>
+                    <p>顶级对决，高燃瞬间</p>
+                </div>
+            </div>
+            <div class="video-card fade-in" onclick="openVideo('https://www.bilibili.com/video/BV1Q24y1t7ZB/')">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <span class="video-emoji">🤖</span>
+                    <button class="play-btn">▶</button>
+                </div>
+                <div class="video-info">
+                    <h3>步兵机器人制作教程</h3>
+                    <p>从零开始的完整制作流程</p>
+                </div>
+            </div>
+            <div class="video-card fade-in" onclick="openVideo('https://www.bilibili.com/video/BV1iw411Z7HZ/')">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <span class="video-emoji">🔧</span>
+                    <button class="play-btn">▶</button>
+                </div>
+                <div class="video-info">
+                    <h3>SolidWorks建模入门</h3>
+                    <p>机械设计必学软件教程</p>
+                </div>
+            </div>
+            <div class="video-card fade-in" onclick="openVideo('https://www.bilibili.com/video/BV1qK4y1g7gB/')">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                    <span class="video-emoji">⚡</span>
+                    <button class="play-btn">▶</button>
+                </div>
+                <div class="video-info">
+                    <h3>电控入门：从STM32开始</h3>
+                    <p>嵌入式开发实战教学</p>
+                </div>
+            </div>
+            <div class="video-card fade-in" onclick="openVideo('https://www.bilibili.com/video/BV1rK4y1g7mE/')">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <span class="video-emoji">👁️</span>
+                    <button class="play-btn">▶</button>
+                </div>
+                <div class="video-info">
+                    <h3>视觉算法入门实战</h3>
+                    <p>OpenCV与深度学习应用</p>
+                </div>
+            </div>
+            <div class="video-card fade-in" onclick="openVideo('https://www.bilibili.com/video/BV1nP4y1C7jD/')">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <span class="video-emoji">🚀</span>
+                    <button class="play-btn">▶</button>
+                </div>
+                <div class="video-info">
+                    <h3>技术开源分享大会</h3>
+                    <p>各队伍技术干货汇总</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 论坛区域 -->
+    <section class="section" id="forum">
+        <div class="section-header fade-in">
+            <span class="section-tag">💬 Forum</span>
+            <h2>交流论坛</h2>
+            <p>与技术大佬交流经验，分享心得，共同进步</p>
+        </div>
+        <div class="forum-section fade-in">
+            <div class="forum-container">
+                <div class="posts-area">
+                    <h3 style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem;">
+                        🔥 最新讨论
+                    </h3>
+                    <div class="posts-list" id="postsList">
+                        <div class="post-item">
+                            <div class="post-header">
+                                <div class="post-avatar">机</div>
+                                <div class="post-meta">
+                                    <div class="post-author">机械小王子</div>
+                                    <div class="post-time">10分钟前</div>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                请问步兵机器人的底盘用什么电机比较好？M3508和GM6020怎么选？
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action" onclick="likePost(this)">👍 12</button>
+                                <button class="post-action" onclick="replyPost(this)">💬 回复</button>
+                            </div>
+                        </div>
+                        <div class="post-item">
+                            <div class="post-header">
+                                <div class="post-avatar">电</div>
+                                <div class="post-meta">
+                                    <div class="post-author">电控达人</div>
+                                    <div class="post-time">30分钟前</div>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                分享一下我们队最近调试的底盘控制算法，PID参数调优经验总结...
+                                <a href="https://blog.csdn.net/weixin_54448108/article/details/128596671" target="_blank" style="color: var(--accent);">查看全文</a>
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action" onclick="likePost(this)">👍 25</button>
+                                <button class="post-action" onclick="replyPost(this)">💬 回复</button>
+                            </div>
+                        </div>
+                        <div class="post-item">
+                            <div class="post-header">
+                                <div class="post-avatar">视</div>
+                                <div class="post-meta">
+                                    <div class="post-author">视觉工程师</div>
+                                    <div class="post-time">1小时前</div>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                YOLOv8训练装甲板数据集的时候，有什么好的数据增强方法推荐吗？
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action" onclick="likePost(this)">👍 8</button>
+                                <button class="post-action" onclick="replyPost(this)">💬 回复</button>
+                            </div>
+                        </div>
+                        <div class="post-item">
+                            <div class="post-header">
+                                <div class="post-avatar">哈</div>
+                                <div class="post-meta">
+                                    <div class="post-author">哈工程老学长</div>
+                                    <div class="post-time">2小时前</div>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                【开源分享】平衡步兵的控制算法设计思路，有需要的可以参考：
+                                <a href="https://zhuanlan.zhihu.com/p/563048952" target="_blank" style="color: var(--accent);">知乎文章链接</a>
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action" onclick="likePost(this)">👍 45</button>
+                                <button class="post-action" onclick="replyPost(this)">💬 回复</button>
+                            </div>
+                        </div>
+                        <div class="post-item">
+                            <div class="post-header">
+                                <div class="post-avatar">航</div>
+                                <div class="post-meta">
+                                    <div class="post-author">站长-航</div>
+                                    <div class="post-time">3小时前</div>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                🎉 欢迎大家来到RM资料集合站！有任何问题可以在论坛留言，我会尽量解答！同时欢迎大家分享自己的学习心得和技术文档~
+                            </div>
+                            <div class="post-actions">
+                                <button class="post-action" onclick="likePost(this)">👍 66</button>
+                                <button class="post-action" onclick="replyPost(this)">💬 回复</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="forum-sidebar">
+                    <div class="forum-card">
+                        <h4>📝 发布新帖</h4>
+                        <div class="new-post-form">
+                            <input type="text" placeholder="帖子标题" id="postTitle">
+                            <textarea placeholder="分享你的经验或提出问题..." id="postContent"></textarea>
+                            <button class="btn" onclick="submitPost()">发布帖子</button>
+                        </div>
+                    </div>
+                    <div class="forum-card">
+                        <h4>📊 社区统计</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">帖子总数 <span style="color: var(--accent); font-weight: 700;">1,584</span> 条</p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">在线成员 <span style="color: var(--accent-green); font-weight: 700;">89</span> 人</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 官方链接 -->
+    <section class="section" id="links">
+        <div class="section-header fade-in">
+            <span class="section-tag">🔗 Links</span>
+            <h2>官方链接</h2>
+            <p>快速访问RoboMaster官方资源平台</p>
+        </div>
+        <div class="links-grid" style="max-width: 900px; margin: 0 auto;">
+            <a href="https://www.robomaster.com" target="_blank" class="link-card">
+                <div class="link-icon">🏠</div>
+                <div class="link-content">
+                    <h4>RoboMaster官网</h4>
+                    <p>官方规则、赛事信息、技术文档</p>
+                </div>
+            </a>
+            <a href="https://bbs.robomaster.com" target="_blank" class="link-card">
+                <div class="link-icon">💬</div>
+                <div class="link-content">
+                    <h4>RoboMaster论坛</h4>
+                    <p>技术交流、问题解答、经验分享</p>
+                </div>
+            </a>
+            <a href="https://space.bilibili.com/269443476" target="_blank" class="link-card">
+                <div class="link-icon">📺</div>
+                <div class="link-content">
+                    <h4>RoboMaster B站</h4>
+                    <p>赛事直播、精彩集锦、技术教程</p>
+                </div>
+            </a>
+            <a href="https://www.douyin.com/channel/200264988" target="_blank" class="link-card">
+                <div class="link-icon">🎵</div>
+                <div class="link-content">
+                    <h4>RoboMaster 抖音</h4>
+                    <p>赛事短视频、团队风采</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>关于本站</h4>
+                <p>RM资料集合站致力于为机甲大师参赛团队提供全面的技术学习资源。</p>
+            </div>
+            <div class="footer-section">
+                <h4>快速链接</h4>
+                <a href="#mechanical">机械组资料</a>
+                <a href="#electronic">电控组资料</a>
+                <a href="#vision">视觉组资料</a>
+                <a href="#rules">规则手册</a>
+            </div>
+            <div class="footer-section">
+                <h4>官方资源</h4>
+                <a href="https://www.robomaster.com" target="_blank">官网</a>
+                <a href="https://bbs.robomaster.com" target="_blank">论坛</a>
+                <a href="https://www.djicdn.com" target="_blank">大疆社区</a>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <p>如有问题或建议，欢迎反馈</p>
+                <p style="margin-top: 0.5rem;">👨‍💻 开发人员：航</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 RM资料集合站 · 专注机甲大师技术分享</p>
+        </div>
+    </footer>
+
+    <!-- 视频弹窗 -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>视频播放</h3>
+                <button class="modal-close" onclick="closeVideo()">×</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="videoIframe" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 移动端菜单
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(function(el) {
+            observer.observe(el);
+        });
+
+        // 导航高亮
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(function(section) {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 视频弹窗
+        function openVideo(url) {
+            document.getElementById('videoIframe').src = url;
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function closeVideo() {
+            document.getElementById('videoIframe').src = '';
+            document.getElementById('videoModal').classList.remove('active');
+        }
+
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideo();
+            }
+        });
+
+        // 论坛功能
+        function likePost(btn) {
+            const count = parseInt(btn.textContent.match(/\d+/)[0]);
+            btn.innerHTML = '👍 ' + (count + 1);
+            btn.style.background = 'var(--accent)';
+            btn.style.color = 'white';
+        }
+
+        function replyPost(btn) {
+            alert('回复功能开发中，敬请期待！');
+        }
+
+        function submitPost() {
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            
+            if (!title || !content) {
+                alert('请填写标题和内容！');
+                return;
+            }
+
+            const postsList = document.getElementById('postsList');
+            const newPost = document.createElement('div');
+            newPost.className = 'post-item';
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <div class="post-avatar">你</div>
+                    <div class="post-meta">
+                        <div class="post-author">新用户</div>
+                        <div class="post-time">刚刚</div>
+                    </div>
+                </div>
+                <div class="post-content">${content}</div>
+                <div class="post-actions">
+                    <button class="post-action" onclick="likePost(this)">👍 0</button>
+                    <button class="post-action" onclick="replyPost(this)">💬 回复</button>
+                </div>
+            `;
+            postsList.insertBefore(newPost, postsList.firstChild);
+            
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+            alert('帖子发布成功！');
+        }
+    </script>
+</body>
+</html>
